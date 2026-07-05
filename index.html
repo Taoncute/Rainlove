@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Loves</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, #000011 0%, #000000 100%);
+            font-family: 'Times New Roman', Times, serif;
+            user-select: none;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        #galaxy {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #rotatingContainer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            z-index: 2;
+            transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg);
+        }
+
+        .text-particle {
+            position: absolute;
+            white-space: nowrap;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+            will-change: transform, opacity;
+            user-select: none;
+        }
+
+        .image-particle {
+            position: absolute;
+            pointer-events: none;
+            max-width: 50px;
+            max-height: 50px;
+            will-change: transform, opacity;
+            user-select: none;
+            border-radius: 5px;
+            filter: drop-shadow(0 0 4px #fff);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="galaxy"></div>
+    <div id="rotatingContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
